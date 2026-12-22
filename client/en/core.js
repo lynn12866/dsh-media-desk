@@ -16,7 +16,7 @@ export const CORE = {
   '助手': 'Assistant',
   '版本': 'Version',
   '新版本 {version} 已发布，点击查看更新说明': 'Update {version} is available — click for release notes',
-  '有新版本 ↑ v{version}': 'v{version} is available',
+  '有新版本 v{version}': 'v{version} is available',
   '工作台加载失败：{error}': 'Couldn’t load Media Desk: {error}',
   '重试': 'Retry',
   '正在铺开灵感…': 'Loading your ideas…',

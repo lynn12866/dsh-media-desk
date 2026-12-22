@@ -75,7 +75,64 @@ export function StateDot() {
 
 export function focusWithoutRing() {}
 
+function icon(id) {
+  return function Icon(p) {
+    return h('svg', { width: p.size ?? 16, height: p.size ?? 16, 'data-icon': id, 'aria-hidden': 'true' })
+  }
+}
+
+export const IconBranchOutlineRegular = icon('dsw-icon-branch-outline-regular')
+export const IconCheckOutlineRegular = icon('dsw-icon-check-outline-regular')
+export const IconChevronDownOutlineRegular = icon('dsw-icon-chevron-down-outline-regular')
+export const IconChevronLeftOutlineRegular = icon('dsw-icon-chevron-left-outline-regular')
+export const IconChevronRightOutlineRegular = icon('dsw-icon-chevron-right-outline-regular')
+export const IconChevronUpOutlineRegular = icon('dsw-icon-chevron-up-outline-regular')
+export const IconClockOutlineRegular = icon('dsw-icon-clock-outline-regular')
+export const IconCloseOutlineRegular = icon('dsw-icon-close-outline-regular')
+export const IconCopyOutlineRegular = icon('dsw-icon-copy-outline-regular')
+export const IconDownloadOutlineRegular = icon('dsw-icon-download-outline-regular')
+export const IconEditOutlineRegular = icon('dsw-icon-edit-outline-regular')
+export const IconEllipsisOutlineRegular = icon('dsw-icon-ellipsis-outline-regular')
+export const IconEyeOutlineRegular = icon('dsw-icon-eye-outline-regular')
+export const IconFlatListOutlineRegular = icon('dsw-icon-flat-list-outline-regular')
+export const IconFolderOpenOutlineRegular = icon('dsw-icon-folder-open-outline-regular')
+export const IconFullscreenOutlineRegular = icon('dsw-icon-fullscreen-outline-regular')
+export const IconGoalOutlineRegular = icon('dsw-icon-goal-outline-regular')
+export const IconLayersOutlineRegular = icon('dsw-icon-layers-outline-regular')
+export const IconLinkOutlineRegular = icon('dsw-icon-link-outline-regular')
+export const IconNewChatOutlineRegular = icon('dsw-icon-new-chat-outline-regular')
+export const IconPinOutlineRegular = icon('dsw-icon-pin-outline-regular')
+export const IconPlanOutlineRegular = icon('dsw-icon-plan-outline-regular')
+export const IconPlayOutlineRegular = icon('dsw-icon-play-outline-regular')
+export const IconPlusOutlineRegular = icon('dsw-icon-plus-outline-regular')
+export const IconRefreshOutlineRegular = icon('dsw-icon-refresh-outline-regular')
+export const IconRightUpOutlineRegular = icon('dsw-icon-right-up-outline-regular')
+export const IconSaveOutlineRegular = icon('dsw-icon-save-outline-regular')
+export const IconSearchOutlineRegular = icon('dsw-icon-search-outline-regular')
+export const IconSendOutlineRegular = icon('dsw-icon-send-outline-regular')
+export const IconSettingsOutlineRegular = icon('dsw-icon-settings-outline-regular')
+export const IconSkillOutlineRegular = icon('dsw-icon-skill-outline-regular')
+export const IconSparkleRegular = icon('dsw-icon-sparkle-regular')
+export const IconTrashOutlineRegular = icon('dsw-icon-trash-outline-regular')
+export const IconUploadOutlineRegular = icon('dsw-icon-upload-outline-regular')
+export const IconUserOutlineRegular = icon('dsw-icon-user-outline-regular')
+
+export function LinkIconRegular(p) {
+  return h('svg', { width: p.size ?? 14, height: p.size ?? 14, 'data-icon': `link-icon-${p.kind || 'other'}`, 'aria-hidden': 'true' })
+}
+
 export default {
   Button, Checkbox, Switch, SegmentedControl, SegmentedTabs, Input, Modal, Menu, MenuItemButton,
   MenuGroup, MenuSurface, Pill, Tag, Tooltip, Toast, StateDot, focusWithoutRing,
+  IconBranchOutlineRegular, IconCheckOutlineRegular, IconChevronDownOutlineRegular,
+  IconChevronLeftOutlineRegular, IconChevronRightOutlineRegular, IconChevronUpOutlineRegular, IconClockOutlineRegular,
+  IconCloseOutlineRegular, IconCopyOutlineRegular, IconDownloadOutlineRegular,
+  IconEditOutlineRegular, IconEllipsisOutlineRegular, IconEyeOutlineRegular,
+  IconFlatListOutlineRegular, IconFolderOpenOutlineRegular, IconFullscreenOutlineRegular,
+  IconGoalOutlineRegular, IconLayersOutlineRegular, IconLinkOutlineRegular, IconNewChatOutlineRegular,
+  IconPinOutlineRegular, IconPlanOutlineRegular, IconPlayOutlineRegular, IconPlusOutlineRegular,
+  IconRefreshOutlineRegular, IconRightUpOutlineRegular, IconSaveOutlineRegular,
+  IconSearchOutlineRegular, IconSendOutlineRegular, IconSettingsOutlineRegular,
+  IconSkillOutlineRegular, IconSparkleRegular, IconTrashOutlineRegular, IconUploadOutlineRegular,
+  IconUserOutlineRegular, LinkIconRegular,
 }

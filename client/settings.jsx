@@ -165,7 +165,7 @@ export function SettingsDialog() {
         </label>}
         <div className="md-version">
           <span>{t('版本')} {version?.current ? `v${version.current}` : '—'}</span>
-          {version?.updateAvailable ? <a href={updateUrl(version)} target="_blank" rel="noreferrer">{t('有新版本 ↑ v{version}', { version: version.latest })}</a> : null}
+          {version?.updateAvailable ? <a href={updateUrl(version)} target="_blank" rel="noreferrer"><Icon name="chevU" size={12} />{t('有新版本 v{version}', { version: version.latest })}</a> : null}
         </div>
       </form>
     </Dialog>

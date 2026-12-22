@@ -1,7 +1,7 @@
 import React from 'react'
 import { dismissExportRecovery, runVersionOperation, useDesk } from './desk.js'
 import { t } from './i18n.js'
-import { Btn } from './ui.jsx'
+import { Btn, Icon } from './ui.jsx'
 
 export function VersionHistory({ item }) {
   const [name, setName] = React.useState('')
@@ -28,7 +28,7 @@ export function VersionHistory({ item }) {
       <Btn size="sm" onClick={() => dismissExportRecovery(item.id)}>{t('关闭提示')}</Btn>
     </aside> : null}
     <details className="md-versions">
-    <summary>{t('内容版本')} <span>{versions.length}</span></summary>
+    <summary><Icon name="chevR" size={12} />{t('内容版本')} <span>{versions.length}</span></summary>
     <div className="md-version-save">
       <input aria-label={t('版本名称（可选）')} placeholder={t('版本名称（可选）')} maxLength={80} value={name} onChange={event => setName(event.target.value)} />
       <Btn size="sm" disabled={pending || editing} onClick={() => act({ op: 'save_version', name })}>{t('保存版本')}</Btn>

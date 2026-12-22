@@ -2,7 +2,7 @@
 import React from 'react'
 import { articleAction, selectAccount, dispatchOps, openItem, runProduce, setDesk, useDesk, watchProduction } from './desk.js'
 import { lang, t } from './i18n.js'
-import { Btn, Checkbox, Dialog, Pill } from './ui.jsx'
+import { Btn, Checkbox, Dialog, Icon, Pill } from './ui.jsx'
 import { platformChoices } from './util.js'
 
 function Pictures({ item, settings, close }) {
@@ -38,7 +38,7 @@ function Pictures({ item, settings, close }) {
   const row = (target, label, asset) => {
     const src = pinned[target] || asset?.src
     return <div key={target} className="md-upload-line">
-      {src ? <img alt={label} src={src} /> : <span aria-hidden="true">＋</span>}
+      {src ? <img alt={label} src={src} /> : <span aria-hidden="true"><Icon name="plus" size={16} /></span>}
       <div><b>{label}</b>{pinned[target] ? <small>{t('已保留原图')}</small> : null}</div>
       {pinned[target] ? <Btn variant="ghost" size="sm" disabled={busy} onClick={() => change(target)}>{t('移除')}</Btn> : null}
       <Btn disabled={busy} onClick={() => { selected.current = target; input.current.click() }}>

@@ -4,6 +4,10 @@ import { articleWorkspace, productionFor } from '../src/workflow.js'
 import { articleAction, fetchArticleWorkflow, loadDesk, saveProduced, sendChat, setDesk, toast, useDesk } from './desk.js'
 import { t } from './i18n.js'
 import { Btn, Icon, Pill } from './ui.jsx'
+
+function FoldSummary({ children }) {
+  return <summary><Icon name="chevR" size={12} />{children}</summary>
+}
 import { renderMarkdown } from './util.js'
 
 const clone = value => JSON.parse(JSON.stringify(value))
@@ -55,12 +59,12 @@ function VersionHistory({ workspace, images = false }) {
   const candidates = workspace.candidateHistory || []
   const copyVersion = async text => { try { await navigator.clipboard.writeText(text); toast(t('版本内容已复制')) } catch (error) { toast(error.message, { error: true }) } }
   return <section className="md-aw-history" aria-label={t('版本记录')}>
-    {!images && drafts.length ? <details><summary>{t('以前的稿件（{n}）', { n: drafts.length })}</summary>{[...drafts].reverse().map((record, index) => <article key={record.id || index}>
+    {!images && drafts.length ? <details><FoldSummary>{t('以前的稿件（{n}）', { n: drafts.length })}</FoldSummary>{[...drafts].reverse().map((record, index) => <article key={record.id || index}>
       <header><b>{record.title || t('文章')}</b><span>{record.candidate ? t('生成候选') : t('以前的稿件')}{record.at ? ` · ${record.at}` : ''}</span></header>
       <textarea readOnly rows={8} aria-label={t('以前的正文')} value={record.text || ''} /><Pill onClick={() => copyVersion([record.title, record.text].filter(Boolean).join('\n\n'))}>{t('复制这个版本')}</Pill>
     </article>)}</details> : null}
-    {images && pictures.length ? <details><summary>{t('以前的配图（{n}）', { n: pictures.length })}</summary>{[...pictures].reverse().map((record, index) => <article key={record.id || index}><header><b>{t('以前的配图')}</b>{record.at ? <span>{record.at}</span> : null}</header><ImageList production={{ cover: record.cover, images: record.images }} /></article>)}</details> : null}
-    {candidates.length ? <details><summary>{t('尚未采用的生成候选（{n}）', { n: candidates.length })}</summary><p className="md-aw-description">{t('这些结果未覆盖当前内容。可以阅读、复制，再自行决定是否采用。')}</p>{[...candidates].reverse().map((record, index) => {
+    {images && pictures.length ? <details><FoldSummary>{t('以前的配图（{n}）', { n: pictures.length })}</FoldSummary>{[...pictures].reverse().map((record, index) => <article key={record.id || index}><header><b>{t('以前的配图')}</b>{record.at ? <span>{record.at}</span> : null}</header><ImageList production={{ cover: record.cover, images: record.images }} /></article>)}</details> : null}
+    {candidates.length ? <details><FoldSummary>{t('尚未采用的生成候选（{n}）', { n: candidates.length })}</FoldSummary><p className="md-aw-description">{t('这些结果未覆盖当前内容。可以阅读、复制，再自行决定是否采用。')}</p>{[...candidates].reverse().map((record, index) => {
       const value = candidateText(record)
       return <article key={record.id || index}><header><b>{t('生成候选')}</b>{record.at ? <span>{record.at}</span> : null}</header>{value ? <><textarea readOnly rows={8} aria-label={t('候选内容')} value={value} /><Pill onClick={() => copyVersion(value)}>{t('复制候选内容')}</Pill></> : null}{record.data?.cover || record.data?.images?.length ? <ImageList production={record.data} /> : null}</article>
     })}</details> : null}
@@ -223,17 +227,17 @@ export function ArticleWorkflow({ item, onDirty = NOOP, onBusy = NOOP, controlle
       <Field label="文章标题" value={draft.value.title} disabled={deleting} onChange={value => updateDraft({ title: value })} />
       {preview ? <div className="md-prose md-aw-preview" dangerouslySetInnerHTML={{ __html: renderMarkdown(draft.value.text) }} /> : <label className="md-aw-field md-document-body"><span>{t('文章正文')}</span><textarea ref={input} aria-label={t('文章正文')} rows={22} value={draft.value.text} disabled={deleting} placeholder={t('在这里写下或粘贴你的文章……')} onChange={event => updateDraft({ text: event.target.value })} onSelect={captureSelection} onMouseUp={captureSelection} onKeyUp={captureSelection} onCompositionStart={() => { composing.current = true; clearSelection() }} onCompositionEnd={event => { composing.current = false; captureSelection(event) }} /></label>}
       {selection && !preview ? <div className="md-selection-tools" role="toolbar" aria-label={t('选中文字操作')} style={{ left: position.x, top: position.y }} onMouseDown={event => event.preventDefault()}>
-        <button type="button" disabled={waiting} onClick={() => onAsk()}>{t('让 AI 修改')}</button><button type="button" disabled={waiting} onClick={() => onAsk(t('简化这段文字'))}>{t('简化')}</button><button type="button" disabled={waiting} onClick={() => onAsk(t('扩写这段文字'))}>{t('扩写')}</button><button type="button" disabled={waiting} onClick={() => onAsk(t('润色这段文字'))}>{t('润色')}</button><button type="button" aria-label={t('清除选区')} onClick={clearSelection}>×</button>
+        <button type="button" disabled={waiting} onClick={() => onAsk()}>{t('让 AI 修改')}</button><button type="button" disabled={waiting} onClick={() => onAsk(t('简化这段文字'))}>{t('简化')}</button><button type="button" disabled={waiting} onClick={() => onAsk(t('扩写这段文字'))}>{t('扩写')}</button><button type="button" disabled={waiting} onClick={() => onAsk(t('润色这段文字'))}>{t('润色')}</button><button type="button" aria-label={t('清除选区')} onClick={clearSelection}><Icon name="close" size={12} /></button>
       </div> : null}
     </div>
     {pending.length ? <section ref={candidatesRef} className="md-ai-candidates" aria-label={t('待处理建议')}>{pending.map(candidate => candidateCard(candidate))}</section> : null}
-    {handled.length ? <details className="md-inline-details"><summary>{t('已处理的建议（{n}）', { n: handled.length })}</summary>{handled.map(candidate => candidateCard(candidate, true))}</details> : null}
-    <details className="md-inline-details"><summary>{t('文章配图')}</summary><p className="md-aw-description">{t('配图可选。先按当前正文规划，再明确点击生成；已有文字和图片会保留。')}</p>
+    {handled.length ? <details className="md-inline-details"><FoldSummary>{t('已处理的建议（{n}）', { n: handled.length })}</FoldSummary>{handled.map(candidate => candidateCard(candidate, true))}</details> : null}
+    <details className="md-inline-details"><FoldSummary>{t('文章配图')}</FoldSummary><p className="md-aw-description">{t('配图可选。先按当前正文规划，再明确点击生成；已有文字和图片会保留。')}</p>
       {!settings?.imageReady ? <p className="md-aw-notice">{t('尚未配置生图，文字稿仍可复制或保存。')}<Btn variant="ghost" size="sm" onClick={() => setDesk({ settingsOpen: true })}>{t('去接入')}</Btn></p> : null}
       <div className="md-aw-actions"><Pill disabled={waiting || !hasText} onClick={() => run('plan_images', { flush: true })}>{t('按正文规划配图')}</Pill><Pill active disabled={waiting || !hasText || draft.dirty || !workspace.imagesPlanned || workspace.imagesStale || !settings?.imageReady} onClick={() => run('generate_images')}>{t('生成文章配图')}</Pill></div>
       <ImageList production={production} /><VersionHistory workspace={{ ...workspace, candidateHistory: [] }} images />
     </details>
     <VersionHistory workspace={workspace} />
-    {hasEarlier ? <details className="md-inline-details"><summary>{t('此前整理的资料与提纲')}</summary>{(earlier.sources || []).map((source, index) => <article className="md-earlier-note" key={source.id || index}><b>{source.title || t('参考资料')}</b>{/^https?:\/\//i.test(source.url || '') ? <a href={source.url} target="_blank" rel="noreferrer">{source.url}</a> : source.url ? <span>{source.url}</span> : null}<pre>{source.text}</pre></article>)}{earlier.point && [earlier.point.thesis, earlier.point.audience, earlier.point.boundary].some(Boolean) ? <article className="md-earlier-note"><b>{t('此前的观点')}</b><pre>{[earlier.point.thesis, earlier.point.audience, earlier.point.boundary].filter(Boolean).join('\n\n')}</pre></article> : null}{earlier.outline?.title || earlier.outline?.text ? <article className="md-earlier-note"><b>{earlier.outline.title || t('文章提纲')}</b><pre>{earlier.outline.text}</pre></article> : null}</details> : null}
+    {hasEarlier ? <details className="md-inline-details"><FoldSummary>{t('此前整理的资料与提纲')}</FoldSummary>{(earlier.sources || []).map((source, index) => <article className="md-earlier-note" key={source.id || index}><b>{source.title || t('参考资料')}</b>{/^https?:\/\//i.test(source.url || '') ? <a href={source.url} target="_blank" rel="noreferrer">{source.url}</a> : source.url ? <span>{source.url}</span> : null}<pre>{source.text}</pre></article>)}{earlier.point && [earlier.point.thesis, earlier.point.audience, earlier.point.boundary].some(Boolean) ? <article className="md-earlier-note"><b>{t('此前的观点')}</b><pre>{[earlier.point.thesis, earlier.point.audience, earlier.point.boundary].filter(Boolean).join('\n\n')}</pre></article> : null}{earlier.outline?.title || earlier.outline?.text ? <article className="md-earlier-note"><b>{earlier.outline.title || t('文章提纲')}</b><pre>{earlier.outline.text}</pre></article> : null}</details> : null}
   </section>
 }

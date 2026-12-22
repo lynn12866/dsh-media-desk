@@ -106,7 +106,7 @@ function UpdateBadge() {
   if (!href) return null
   return (
     <a className="md-update" href={href} target="_blank" rel="noreferrer" title={t('新版本 {version} 已发布，点击查看更新说明', { version: info.latest })}>
-      ↑ v{info.latest}
+      <Icon name="chevU" size={14} /> v{info.latest}
     </a>
   )
 }

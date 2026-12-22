@@ -182,7 +182,7 @@ function CoveragePanel({ coverage: c, timeline, rateCoverage }) {
     {timeline?.reasons ? <p>{t('趋势缺口与排除原因')}: {Object.entries(timeline.reasons).map(([reason, n]) => `${reasonName(reason)}: ${n}`).join(' · ') || t('无')}</p> : null}
     {c.excludedReasons?.length ? <p>{c.excludedReasons.map(row => `${reasonName(row.reason)}: ${row.count}`).join(' · ')}</p> : null}
     <details open={c.missingWorksCount > 0}>
-      <summary>{t('数据不完整的已发布作品')} ({c.missingWorksCount})</summary>
+      <summary><Icon name="chevR" size={12} />{t('数据不完整的已发布作品')} ({c.missingWorksCount})</summary>
       <ul>{(c.missingWorks ?? []).slice(0, 30).map(row => <li key={`${row.id}:${row.platform}`}>
         <strong>{row.title}</strong> · {t(row.platform) || t('未知')} — {reasonName(row.reason)}； {t('最新选用记录中缺失或无效的数据项')}: {row.missingFields.map(counterName).join('、')}; {t('沿用的历史数据项')}: {row.retainedFields?.map(counterName).join('、') || t('无')}; {t('来源')}: {sourceName(row.source)}; {t('最近确认的采集时间')}: {row.latestCollectedAt ?? t('未知')}
       </li>)}</ul>
@@ -307,7 +307,7 @@ export function InsightsView() {
                     <span className="md-top-title"><strong>{row.title}</strong>{item?<AccountBadge item={item} />:null}<small>{t(row.platform)} · {t('{likes} 赞 · {saves} 收藏', { likes: known(row.likes), saves: known(row.saves) })}</small><small>{t('来源')}: {sourceName(row.source)} · {t('最近确认的采集时间')}: {row.latestCollectedAt ?? t('未知')}</small>{row.warnings?.length ? <small>{row.warnings.map(reasonName).join(' · ')}</small> : null}</span>
                     <b>{known(row.views)}</b>
                   </button>
-                  <details><summary>{t('查看各项数据的来源')}</summary><ul>{COUNTERS.map(key => <li key={key}>{counterName(key)}: {exact(row[key])} · {t('来源')}: {sourceName(row.provenance?.[key]?.source)} · {t('采集时间')}: {row.provenance?.[key]?.collectedAt ?? t('未知')} · {row.provenance?.[key]?.ordering ? reasonName(row.provenance[key].ordering) : t('未知')}</li>)}</ul></details>
+                  <details><summary><Icon name="chevR" size={12} />{t('查看各项数据的来源')}</summary><ul>{COUNTERS.map(key => <li key={key}>{counterName(key)}: {exact(row[key])} · {t('来源')}: {sourceName(row.provenance?.[key]?.source)} · {t('采集时间')}: {row.provenance?.[key]?.collectedAt ?? t('未知')} · {row.provenance?.[key]?.ordering ? reasonName(row.provenance[key].ordering) : t('未知')}</li>)}</ul></details>
                 </li>
               )
             })}

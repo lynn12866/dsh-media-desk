@@ -135,7 +135,7 @@ function IdeaCard({ item, live, settings, manage, article }) {
       <AccountAssignment item={item} />
       <IdeaBody item={item} disabled={running} />
       <details className="md-subideas">
-        <summary>{t('子灵感（每行一条）')}{item.subIdeas ? ' · ' + item.subIdeas.split('\n').filter(s => s.trim()).length : ''}</summary>
+        <summary><Icon name="chevR" size={12} />{t('子灵感（每行一条）')}{item.subIdeas ? ' · ' + item.subIdeas.split('\n').filter(s => s.trim()).length : ''}</summary>
         <AutoText allowEmpty className="md-idea-body" label={t('子灵感（每行一条）')} value={item.subIdeas} disabled={running}
           onCommit={subIdeas => dispatchOps([{ op: 'update_item', id: item.id, subIdeas }], { silent: true })} />
       </details>
@@ -145,8 +145,8 @@ function IdeaCard({ item, live, settings, manage, article }) {
           <Select label={t('目标平台')} disabled={Boolean(item.accountId)} value={item.platform ?? ''} onChange={next => dispatchOps([{ op: 'update_item', id: item.id, platform: next || null }], { silent: true })} options={[{ value: '', label: t('不指定平台') }, ...platformChoices().map(p => ({ value: p, label: t(p) }))]} />
         </label>
         <div className="md-material-actions">
-          <Btn size="sm" onClick={() => manage('pictures')}>{t('自带图片')}{Object.keys(item.originals ?? {}).length ? ' · ' + Object.keys(item.originals).length : ''}</Btn>
-          <Btn size="sm" onClick={() => manage('versions')}>{t('新建平台版本')}</Btn>
+          <Btn onClick={() => manage('pictures')}>{t('自带图片')}{Object.keys(item.originals ?? {}).length ? ' · ' + Object.keys(item.originals).length : ''}</Btn>
+          <Btn onClick={() => manage('versions')}>{t('新建平台版本')}</Btn>
         </div>
       </> : null}
       {!running ? (
@@ -484,7 +484,7 @@ function Viewer({ item, target, onChange, onClose }) {
           <IconButton icon="chevR" label={t('下一张')} disabled={!list[index + 1]} onClick={() => list[index + 1] && onChange(list[index + 1].target)} />
           <Pill onClick={() => { askAbout(current.label); onClose() }}><Icon name="chat" size={13} />{t('让助手改')}</Pill>
           {imageReady && !current.asset.original ? <Pill disabled={isBusy(current.asset)} onClick={() => regenAsset(item.id, current.target)}><Icon name="refresh" size={13} />{t('重画')}</Pill> : null}
-          {current.asset.src ? <a className="md-pill" href={current.asset.src} download><Icon name="save" size={13} />{t('下载')}</a> : null}
+          {current.asset.src ? <a className="md-pill" href={current.asset.src} download><Icon name="download" size={13} />{t('下载')}</a> : null}
           <IconButton icon="close" label={t('关闭')} onClick={onClose} />
         </footer>
       </div>
