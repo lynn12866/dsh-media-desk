@@ -69,8 +69,8 @@ body[data-ds-dark-theme] .md-root { color-scheme: dark; --opaque: #181818; }
 .md-main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .md-topbar {
   position: absolute; z-index: 30; left: 0; right: 0; top: 0;
-  display: flex; align-items: center; gap: 8px;
-  padding: 14px 18px 14px max(18px, var(--dsh-frame-leading-clearance, 0px));
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px 16px max(20px, var(--dsh-frame-leading-clearance, 0px));
   pointer-events: none;
 }
 .md-topbar > * { pointer-events: auto; }
@@ -827,12 +827,14 @@ button.md-receipt:hover { transform: translateX(2px); }
 /* 复盘 */
 .md-insights { min-height: 100%; display: grid; gap: 10px; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: auto auto minmax(240px, 1fr) minmax(250px, 1fr); grid-template-areas: "hero hero" "coverage coverage" "trend platforms" "top advice"; }
 @container (max-width: 760px) { .md-insights { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "hero" "coverage" "trend" "platforms" "top" "advice"; } .md-i-trend { height: 300px; } }
-.md-i-coverage { grid-area: coverage; padding: 16px 18px; overflow-wrap: anywhere; }
+.md-i-coverage { grid-area: coverage; padding: 0 0 16px; overflow-wrap: anywhere; }
+.md-i-coverage > :not(.md-tile-head) { padding-left: 18px; padding-right: 18px; }
 .md-i-coverage p, .md-i-coverage li { font-size: 13px; line-height: 1.6; }
 .md-i-coverage ul { max-height: 320px; overflow-y: auto; padding-left: 20px; }
 .md-i-top details { padding: 4px 18px 10px; font-size: 12px; overflow-wrap: anywhere; }
 .md-insights .md-i-hero { grid-area: hero; }
 .md-i-trend { grid-area: trend; }
+.md-i-trend > .md-muted { padding: 0 18px 16px; }
 .md-i-platforms { grid-area: platforms; }
 .md-i-top { grid-area: top; }
 .md-i-advice { grid-area: advice; }
@@ -853,7 +855,7 @@ button.md-receipt:hover { transform: translateX(2px); }
 .md-chart-tip { position: absolute; display: flex; flex-direction: column; min-width: 120px; padding: 7px 10px; border-radius: var(--r-md); background: var(--card); box-shadow: var(--dsw-elevation-panel); pointer-events: none; font-size: 12px; line-height: 17px; }
 .md-chart-tip small { color: var(--ink3); font-size: 11px; }
 .md-chart-tip b { font-weight: 500; }
-.md-i-table { flex: 1; min-height: 0; overflow-y: auto; }
+.md-i-table { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 8px; }
 .md-bars { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 0 18px 16px; overflow-y: auto; }
 .md-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; align-items: baseline; font-size: 12.5px; line-height: 17px; color: var(--ink2); }
 .md-bars b { font-family: var(--latin-serif); font-size: 18px; line-height: 22px; font-weight: 400; color: var(--ink); text-align: right; }
@@ -943,7 +945,7 @@ button.md-receipt:hover { transform: translateX(2px); }
 /* 手机宽度：DSH 0.2.2 起网页版可以在手机上打开。顶栏导航可横向滑动，次要按钮收起，灵感墙标题缩到屏幕宽度内 */
 .md-root { container: md-root / inline-size; }
 @container md-root (max-width: 560px) {
-  .md-topbar { gap: 6px; padding: 10px 10px 10px max(10px, var(--dsh-frame-leading-clearance, 0px)); }
+  .md-topbar { gap: 10px; padding: 12px 12px 12px max(12px, var(--dsh-frame-leading-clearance, 0px)); }
   .md-nav { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .md-nav::-webkit-scrollbar { display: none; }
   .md-nav button { padding: 0 10px; }
@@ -953,7 +955,6 @@ button.md-receipt:hover { transform: translateX(2px); }
   .md-hero-anchor { width: min(520px, calc(100cqw - 40px)); }
   .md-root .md-hero-line { font-size: 24px; line-height: 34px; }
   .md-hero-input { height: 44px; }
-  .md-board-page { padding-top: 58px; }
 }
 
 /* 记灵感时拉到眼前的相关灵感 */
@@ -1002,10 +1003,14 @@ button.md-receipt:hover { transform: translateX(2px); }
 .md-topbar { flex-wrap: wrap; }
 .md-account-context-row { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; }
 .md-account-context { min-width: 0; max-width: 46%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
+.md-workspace .md-topbar {
+  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 78%, transparent 100%);
+}
 .md-workspace .md-content { margin-top: 48px; }
 .md-workspace .md-page,
 .md-workspace .md-board-page,
-.md-workspace .md-xdesk { padding-top: 62px; }
+.md-workspace .md-xdesk,
+.md-workspace .md-wall-scroll { padding-top: 84px; }
 .md-account-scopes { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
 .md-account-scope { display: flex; flex-direction: column; gap: 6px; min-width: 240px; padding: 16px 20px !important; border: 1px solid var(--line-strong) !important; border-radius: var(--r-lg); background: var(--glass) !important; }
 .md-account-scope:hover { background: var(--hover) !important; }
@@ -1017,7 +1022,7 @@ button.md-receipt:hover { transform: translateX(2px); }
 .md-account-profile > div:last-child { border-bottom: 0; }
 .md-account-profile dt { color: var(--ink3); font-size: 13px; line-height: 22px; }
 .md-account-profile dd { overflow-wrap: anywhere; white-space: pre-wrap; font-size: 14px; line-height: 22px; }
-.md-insights-filter { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 8px 8px 14px; }
+.md-insights-filter { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 0 0 10px; }
 .md-insights-filter select { margin-left: 6px; height: 32px; padding: 0 8px; border: var(--hairline) solid var(--dsw-alias-border-l4); border-radius: var(--r-md); background-color: var(--dsw-alias-bg-layer-1); color: var(--ink); font-size: 14px; }
 .md-text-btn { background: transparent; color: inherit; border: 0; font: inherit; cursor: pointer; text-align: left; }
 
