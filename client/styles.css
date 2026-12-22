@@ -304,7 +304,7 @@ button.md-stamp:not(:disabled):hover { transform: scale(1.08) rotate(-2deg); }
 .md-feed-hero { max-width: 560px; margin: 8px auto 34px; }
 
 /* 灵感工作区：左边对话，右边稿面 */
-.md-studio { --canvas: color-mix(in srgb, var(--ink) 3.5%, var(--bg)); --chat-w: 320px; position: absolute; inset: 0; z-index: 31; display: flex; background: linear-gradient(var(--canvas), var(--canvas)), var(--opaque); }
+.md-studio { --canvas: color-mix(in srgb, var(--ink) 3.5%, var(--bg)); --chat-w: 320px; position: absolute; inset: 0; z-index: 31; display: flex; background: linear-gradient(var(--canvas), var(--canvas)), var(--opaque); app-region: no-drag; -webkit-app-region: no-drag; }
 .md-studio-chat { flex: none; width: var(--chat-w); min-height: 0; display: flex; animation: md-rise .5s var(--ease) both; }
 .md-studio-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .md-studio-actions { display: flex; flex: none; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 10px 0 10px; }

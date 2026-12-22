@@ -554,7 +554,6 @@ function Sheet({ item, live }) {
   })
   return (
     <div className="md-sheet">
-      <VersionHistory key={item.id} item={item} />
       <div className={`md-bento ${open ? 'has-open' : ''}`} ref={bento}>
         <HeroTile item={item} live={live} onView={setViewing} />
         <section {...tile('article')}>
@@ -674,7 +673,10 @@ export function Studio() {
       <IconButton className="md-chat-toggle" icon="chat" size={16} label={t('打开对话')} onClick={() => setDesk(s => ({ studioDock: !s.studioDock }))} />
       <div className="md-studio-main">
         <div className="md-studio-actions">
-          {format === 'article' && !articleDirty && !articleBusy && !articleRemoteBusy ? <VersionHistory key={item.id} item={item} /> : null}<WorkflowSwitch item={item} format={format} busy={deleting || running || Boolean(articleBusy) || articleRemoteBusy} dirty={format === 'article' && articleDirty} /><DeleteContentButton item={item} busy={Boolean(articleBusy) || articleRemoteBusy} dirty={format === 'article' && articleDirty} /></div>
+          <WorkflowSwitch item={item} format={format} busy={deleting || running || Boolean(articleBusy) || articleRemoteBusy} dirty={format === 'article' && articleDirty} />
+          <DeleteContentButton item={item} busy={Boolean(articleBusy) || articleRemoteBusy} dirty={format === 'article' && articleDirty} />
+          <VersionHistory key={item.id} item={item} />
+        </div>
         {format === 'article' ? <ArticleWorkflow key={`article-${item.id}-${studioRevision}`} item={item} onDirty={setArticleDirty} onBusy={setArticleRemoteBusy} controllerRef={articleController} onSelectionChange={setArticleSelection} onAsk={askArticle} /> : <Sheet key={`${item.id}:${studioRevision}`} item={item} live={live} />}
       </div>
       <Materials key={`${item.id}:${studioRevision}`} item={item} settings={settings} mode={panel} close={() => manage(null)} />
